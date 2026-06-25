@@ -1,0 +1,5 @@
+.DS_Store
+
+# Raw source photos (~500MB). Kept local only; ship the optimized assets/img/ set.
+# Re-generate optimized webp with: python3 scripts/optimize_images.py
+assets/NOW/
