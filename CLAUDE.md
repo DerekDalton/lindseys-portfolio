@@ -3,8 +3,11 @@
 ## What this is
 
 A photography portfolio site for Lindsey, a **commercial / product photographer**.
-Built the same way as `personal/trm-website`: a single static `index.html` with inline
-CSS/JS, no framework and no build step. Optimized assets live in `assets/`.
+A small static multi-page site — no framework and no build step. All pages share one
+stylesheet and one script (`assets/css/site.css`, `assets/js/site.js`). Optimized assets
+live in `assets/`. Layout mirrors [timimbo.com](https://www.timimbo.com/): the home page
+is a category index (one cover image per product line) that links into per-category
+gallery pages, with About and Contact on their own pages.
 
 ## Goal
 
@@ -49,16 +52,26 @@ thumbnails for the gallery grid). Do NOT ship the raw JPEGs.
 - **Audience:** B2B — marketing/brand managers and creative directors at consumer brands,
   agencies, and e-commerce companies.
 - **Not local** — clients are national/global, so no local SEO (no LocalBusiness schema,
-  no city-targeting). TODO: confirm Lindsey's name, tagline, and client list.
+  no city-targeting).
 
-## Planned sections
+## Pages
 
-1. Hero — name + one-line positioning
-2. Selected work — case-study style galleries grouped by brand/project
-3. Client logos — "trusted by" credibility bar
-4. Services — product / e-comm / lifestyle, plus how engagements work
-5. About — short bio
-6. Contact — quote-request CTA (email / form / Calendly)
+- **Home (`index.html`)** — centered hero (name + tagline "Photography with a designer's
+  eye") + a category index: a
+  3-column grid of six covers (one representative image per product line). Covers show
+  image-only at rest; name/blurb/photo-count overlay on hover/focus (always shown on
+  touch). Each cover links to its gallery page. No lightbox here.
+- **Gallery pages** — one per product line: `now-foods.html`, `now-supplements.html`,
+  `protocol.html`, `now-solutions.html`, `now-pets.html`, `now-sports.html`. Each has a
+  breadcrumb + title + that line's full masonry grid (lightbox on click) + prev/next
+  category nav. Tile data was lifted from the original grouped galleries.
+- **About (`about.html`)** — page hero, bio + portrait image, and the Services block
+  (Product & Studio / Lifestyle & Styling / Creative & Design), then a quote CTA.
+- **Contact (`contact.html`)** — centered quote-request CTA with a prefilled `mailto:`.
+
+The Clients / "trusted by" section was removed. Nav is **Work · About · Contact**
+(gallery pages count as "Work"). To swap a cover, edit the one `<img>` in the matching
+`.cover` block in `index.html`.
 
 ## Design direction
 
@@ -68,22 +81,29 @@ whitespace. Let the photography carry the page. Lean on the `minimalist-ui`,
 
 ## Conventions
 
-- Static single-file site — no framework, no `package.json`, no build step.
+- Static multi-page site — no framework, no `package.json`, no build step. Shared
+  styles/behavior live in `assets/css/site.css` and `assets/js/site.js`; the header,
+  footer, and lightbox markup are duplicated across every page (keep them in sync). The
+  six gallery pages are generated from the original grouped galleries — regenerate rather
+  than hand-edit if their tile sets change.
 - Images: export to optimized `.webp` (use the `image` + `seo-images` skills). Always set
   descriptive `alt` text — it doubles as image SEO for a photo-heavy site.
 - SEO: `robots.txt` + `sitemap.xml` in root; structured data in `<head>` (use `schema` —
   Person/Organization + ImageObject, not LocalBusiness).
 - Conventional commits (`feat:`, `fix:`, `chore:`, `docs:`, `refactor:`).
 
-## Open items before building `index.html`
+## Open items
 
 - [x] Photos (final selects) dropped into `assets/NOW/`
 - [x] Lindsey's full name + one-line positioning
 - [x] Short bio + contact method (daltondesignandphoto@gmail.com)
 - [x] Domain (daltondesignandphoto.com)
-- [ ] Client attribution: OK to name "NOW Foods" / use the logo publicly, or keep
-      galleries generic ("Supplements," "Food," etc.)?
-- [ ] Deploy target (GitHub Pages / Vercel / Netlify)
+- [x] Deploy target — Cloudflare Pages (see `_headers`)
+- [ ] Client attribution: OK to name "NOW Foods" publicly? The dedicated Clients section
+      is gone, but the brand is still named in image `alt` text. Scrub the alt text to
+      generic descriptions if attribution isn't cleared.
+- [ ] Replace the About portrait — currently a NOW Pets lifestyle shot; no real photo of
+      Lindsey is in `assets/` yet.
 
 ## Skills
 
