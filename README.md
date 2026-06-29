@@ -74,16 +74,22 @@ Each has its own gallery page; the home page links to all six via cover tiles.
 
 ## Deploy — Cloudflare Pages
 
-Connected to this GitHub repo; every push to `main` auto-deploys.
+Cloudflare Pages project **`lindseys-portfolio`**, connected to this GitHub repo.
 
-| Setting | Value |
+| Branch | Deploys to |
 |---|---|
-| Framework preset | None |
-| Build command | *(empty)* |
-| Build output directory | `/` |
+| `main` (production) | **daltondesignandphoto.com** + `lindseys-portfolio.pages.dev` |
+| `dev` (staging) | `dev.lindseys-portfolio.pages.dev` |
+| any other branch | a per-commit preview URL |
 
-Custom domain `daltondesignandphoto.com` is set under the Pages project's
-**Custom domains** tab.
+So **`main` is live** — do day-to-day work on `dev`, preview it at the staging URL, then
+merge into `main` to release. Every push auto-deploys the matching environment.
+
+Build settings: Framework preset **None**, Build command *(empty)*, Output directory `/`.
+
+**Domain:** registered at GoDaddy, DNS delegated to Cloudflare (nameservers point at
+Cloudflare). `daltondesignandphoto.com` (apex) and `www` are attached under the Pages
+project's **Custom domains** tab; a redirect rule sends `www` → apex (the canonical host).
 
 ## Conventions
 
