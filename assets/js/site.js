@@ -7,8 +7,26 @@
   // mobile menu
   var mb=document.querySelector('.menu-btn'),nav=document.getElementById('nav');
   if(mb&&nav){
-    mb.addEventListener('click',function(){nav.classList.toggle('open')});
-    nav.addEventListener('click',function(e){if(e.target.tagName==='A')nav.classList.remove('open')});
+    var setMenu=function(open){
+      nav.classList.toggle('open',open);
+      mb.setAttribute('aria-expanded',open?'true':'false');
+      mb.setAttribute('aria-label',open?'Close menu':'Menu');
+    };
+    setMenu(false);
+    mb.addEventListener('click',function(){setMenu(!nav.classList.contains('open'))});
+    nav.addEventListener('click',function(e){if(e.target.tagName==='A')setMenu(false)});
+    // close on outside tap
+    document.addEventListener('click',function(e){
+      if(nav.classList.contains('open')&&!e.target.closest('.head'))setMenu(false);
+    });
+    // close on Escape, return focus to the button
+    addEventListener('keydown',function(e){
+      if(e.key==='Escape'&&nav.classList.contains('open')){setMenu(false);mb.focus();}
+    });
+    // reset when resizing up to desktop
+    addEventListener('resize',function(){
+      if(innerWidth>860&&nav.classList.contains('open'))setMenu(false);
+    });
   }
 
   // reveal on scroll
