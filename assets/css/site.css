@@ -57,12 +57,12 @@ em{font-family:var(--serif);font-style:italic;font-weight:400}
 .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px}
 
 /* home hero — centered masthead (name + tagline) */
-.lede-hero{padding:104px 0 72px;text-align:center}
+.lede-hero{padding-top:104px;padding-bottom:72px;text-align:center}
 .lede-hero h1{font-size:clamp(36px,5.6vw,72px)}
 .lede-hero .tagline{font-size:clamp(18px,2.2vw,25px);color:var(--muted);margin:18px 0 0;text-transform:uppercase;letter-spacing:.08em}
 
 /* work grid — wide, unified masonry */
-.work{padding:20px 0 96px}
+.work{padding-top:20px;padding-bottom:96px}
 .grid{columns:3;column-gap:18px}
 .tile{break-inside:avoid;margin:0 0 18px;cursor:zoom-in;position:relative;
   border-radius:3px;overflow:hidden;background:#efeae2}
@@ -111,7 +111,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:400}
 .cat-nav a:hover{color:var(--ink)}
 
 /* interior page hero (about / gallery) — centered */
-.page-hero{padding:84px 0 24px;text-align:center}
+.page-hero{padding-top:84px;padding-bottom:24px;text-align:center}
 .page-hero h1{font-size:clamp(34px,5vw,60px);max-width:18ch;margin:0 auto}
 .page-hero .sub{font-size:19px;color:var(--muted);max-width:42ch;margin:24px auto 0}
 
@@ -184,7 +184,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:400}
   .about .wrap{grid-template-columns:1fr;gap:40px}
   .about-media{order:-1;max-width:440px}
   .svc{grid-template-columns:1fr;gap:28px}
-  .lede-hero{padding:64px 0 44px}
+  .lede-hero{padding-top:64px;padding-bottom:44px}
 }
 @media(max-width:900px){.covers{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:620px){.grid{columns:2;column-gap:12px}.tile{margin-bottom:12px}}
