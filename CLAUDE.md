@@ -44,8 +44,10 @@ NOW Foods product lines, organized into six galleries:
 | `Pets`      | NOW Pets                    | 10     |
 | `Sports`    | NOW Sports                  | 5      |
 
-Build step: downscale + convert to `.webp` (target ~1600px long edge, plus smaller
-thumbnails for the gallery grid). Do NOT ship the raw JPEGs.
+Build step: downscale + convert to `.webp` (single size, ~1600px long edge, quality 90).
+The gallery grid, covers, and lightbox all use this one `-full.webp` per image — the
+browser downscales it for the grid, which reads cleaner than a separately-compressed
+thumbnail. Do NOT ship the raw JPEGs.
 
 ## Audience & positioning
 
@@ -102,8 +104,8 @@ whitespace. Let the photography carry the page. Lean on the `minimalist-ui`,
 - [ ] Client attribution: OK to name "NOW Foods" publicly? The dedicated Clients section
       is gone, but the brand is still named in image `alt` text. Scrub the alt text to
       generic descriptions if attribution isn't cleared.
-- [ ] Replace the About portrait — currently a NOW Pets lifestyle shot; no real photo of
-      Lindsey is in `assets/` yet.
+- [x] Replace the About portrait — now a real headshot at
+      `assets/img/about/lindsey-dalton.webp` (raw source `assets/headshot-2.jpg`, gitignored).
 
 ## Skills
 

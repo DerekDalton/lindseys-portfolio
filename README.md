@@ -29,7 +29,7 @@ lindseys-portfolio/
 │   ├── js/site.js          # Shared behavior (nav, reveal, lightbox)
 │   ├── favicon.svg, favicon-32.png, apple-touch-icon.png, og.jpg
 │   ├── NOW/                # Raw source photos — GITIGNORED, local only (~500 MB)
-│   └── img/<gallery>/      # Optimized .webp shipped to the web (~9 MB)
+│   └── img/<gallery>/      # Optimized .webp shipped to the web (~13 MB)
 ├── scripts/
 │   └── optimize_images.py  # assets/NOW/*  ->  assets/img/*.webp
 └── CLAUDE.md               # Project context for Claude Code
@@ -55,7 +55,8 @@ The HTML is hand-edited — open the file and change it directly.
 - **Add or replace photos**
   1. Drop new shots into the relevant `assets/NOW/<Category>/` folder (kept local, not in git).
   2. Optimize them: `python3 scripts/optimize_images.py` (downscale + convert to WebP,
-     writing `full` + `thumb` pairs into `assets/img/<gallery>/`).
+     writing one `-full.webp` per image into `assets/img/<gallery>/`; the grid, covers,
+     and lightbox all use this single size).
   3. Add a `<figure class="tile">` for each new image to the matching gallery page, and
      commit the new `assets/img/` files alongside it.
 

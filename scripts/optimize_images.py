@@ -3,7 +3,10 @@
 
 Source raws live in assets/NOW/<Category>/ (gitignored, kept local only).
 Output: assets/img/<slug>/<slug>-NN-full.webp  (long edge 1600)
-        assets/img/<slug>/<slug>-NN-thumb.webp (long edge 700)
+
+The gallery grid and covers display these full images downscaled by the browser,
+which reads far cleaner than a separately-compressed small thumbnail. The lightbox
+opens the same file (already cached from the grid).
 
 Uses Pillow with exif_transpose() so EXIF orientation is baked into the pixels
 (cwebp does not do this, which left phone shots sideways). Re-run any time new
@@ -27,7 +30,7 @@ GALLERIES = [
     ("Sports", "now-sports"),
 ]
 
-SIZES = {"full": (1600, 80), "thumb": (700, 72)}
+SIZES = {"full": (1600, 90)}
 EXTS = (".jpg", ".jpeg", ".png")
 
 
@@ -67,7 +70,7 @@ def main():
                 )
             total += 1
         print(f"  {slug}: {len(files)} images")
-    print(f"Done. {total} images -> {total * 2} webp files in assets/img/")
+    print(f"Done. {total} images -> {total} webp files in assets/img/")
 
 
 if __name__ == "__main__":

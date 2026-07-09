@@ -47,7 +47,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:400}
 /* home hero — centered masthead (name + tagline) */
 .lede-hero{padding:104px 0 72px;text-align:center}
 .lede-hero h1{font-size:clamp(36px,5.6vw,72px)}
-.lede-hero .tagline{font-size:clamp(18px,2.2vw,25px);color:var(--muted);margin:18px 0 0}
+.lede-hero .tagline{font-size:clamp(18px,2.2vw,25px);color:var(--muted);margin:18px 0 0;text-transform:uppercase;letter-spacing:.08em}
 
 /* work grid — wide, unified masonry */
 .work{padding:20px 0 96px}

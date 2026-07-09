@@ -3,3 +3,6 @@
 # Raw source photos (~500MB). Kept local only; ship the optimized assets/img/ set.
 # Re-generate optimized webp with: python3 scripts/optimize_images.py
 assets/NOW/
+
+# Raw headshot source. Optimized copy lives at assets/img/about/lindsey-dalton.webp
+assets/headshot-2.jpg
